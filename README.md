@@ -8,7 +8,8 @@ coa-career-lp/
 ├── css/style.css
 ├── js/main.js
 ├── assets/images/
-│   ├── hero-photo.png          ← 差し替え用プレースホルダー
+│   ├── hero-photo.jpg          ← TOP画像（PC用）
+│   ├── hero-photo-mobile.jpg   ← TOP画像（画面幅900px以下用）
 │   ├── advisors/
 │   │   ├── advisor-endo.png
 │   │   ├── advisor-shibatani.png
@@ -29,7 +30,8 @@ coa-career-lp/
 
 | ファイル | 内容 | 推奨サイズ |
 |---|---|---|
-| `assets/images/hero-photo.png` | ヒーロー右側の面談風景写真 | 横1200px以上（横長） |
+| `assets/images/hero-photo.jpg` | TOP画像（PC用） | 2880×1308px（人物は右半分） |
+| `assets/images/hero-photo-mobile.jpg` | TOP画像（画面幅900px以下用） | 1800×1244px（顔は上半分） |
 | `assets/images/advisors/advisor-endo.png` | 遠藤美歌さんの顔写真 | 正方形 440px角以上 |
 | `assets/images/advisors/advisor-shibatani.png` | 芝谷勇貴さんの顔写真 | 正方形 440px角以上 |
 | `assets/images/advisors/advisor-ogata.png` | 雄賀多暁光さんの顔写真 | 正方形 440px角以上 |
@@ -55,48 +57,29 @@ python3 -m http.server 8000
 
 ---
 
-## GitHubでの公開手順（GitHub Pages）
+## 公開手順
 
-### 1. リポジトリを作成する
-1. GitHub にログインし、右上の「+」→「New repository」
-2. リポジトリ名を決める（例: `coa-career-lp`）
-3. Public / Private はどちらでも可（GitHub Pages は無料プランでも Public なら公開可能。Private で公開したい場合は GitHub Pro/Team/Enterprise が必要）
-4. 「Create repository」をクリック（READMEなどは追加しなくてOK）
+公開先は2か所あり、反映のしかたが異なります。
 
-### 2. このフォルダの中身をpushする
-手元の環境（ターミナル）で以下を実行します。`coa-career-lp` フォルダをダウンロード・展開した場所で行ってください。
+| 公開先 | 反映方法 |
+|---|---|
+| https://coanexus.com/coacareer/ （本番） | GitHub Actions を**手動で実行**する |
+| https://coa-career.coastudy.workers.dev/ | `main` に反映すると Cloudflare が**自動で公開**する |
 
-```bash
-cd coa-career-lp
-git init
-git add .
-git commit -m "Initial commit: CoA Career LP"
-git branch -M main
-git remote add origin https://github.com/<あなたのGitHubユーザー名>/coa-career-lp.git
-git push -u origin main
-```
+### 1. 変更を main に反映する
+1. 作業用ブランチを作って変更し、「ローカルでの確認方法」の手順で表示を確認する
+2. 確認が済んだら `main` に反映する（この時点で workers.dev 側は自動で更新されます）
 
-`<あなたのGitHubユーザー名>` の部分は実際のユーザー名（または組織名）に置き換えてください。
+### 2. 本番（coanexus.com）に反映する
+1. GitHub のリポジトリページで「Actions」タブを開く
+2. 左の一覧から「Manual FTPS Deploy」を選ぶ
+3. 「Run workflow」を押し、ブランチが `main` になっていることを確認して実行する
+4. 緑のチェックが付いたら、本番ページを開いて確認する
 
-### 3. GitHub Pagesを有効化する
-1. GitHub上のリポジトリページを開く
-2. 「Settings」タブ →左メニューの「Pages」
-3. 「Build and deployment」の「Source」を **Deploy from a branch** に設定
-4. 「Branch」で **main** ブランチ、フォルダは **/(root)** を選択して「Save」
-5. 数十秒〜数分待つと、ページ上部に公開URLが表示されます
-   - 例: `https://<ユーザー名>.github.io/coa-career-lp/`
+設定ファイルは `.github/workflows/deploy.yml` です。FTP の接続情報は GitHub の Secrets に登録されています。
 
-### 4. 更新の反映方法
-画像を差し替えたりテキストを修正した場合は、以下でpushするだけで自動的にサイトへ反映されます（GitHub Pagesは main ブランチへのpushをトリガーに自動デプロイされます）。
+### 登録フォームについて
+どちらの公開先のフォームも、送信先は Cloudflare Worker（`src/worker.js`）の `https://coa-career.coastudy.workers.dev/api/submit` です。内容は Slack に通知されます。**workers.dev 側を停止すると、本番のフォームも送信できなくなります。**
 
-```bash
-git add .
-git commit -m "画像を本番素材に差し替え"
-git push
-```
-
-### 独自ドメインを使いたい場合
-「Settings → Pages」内の「Custom domain」に取得済みのドメイン（例: `career.coa-nexus.com`）を入力し、ドメイン管理側でCNAMEレコードを `<ユーザー名>.github.io` に向けてください。詳細は GitHub公式ドキュメント「Managing a custom domain for your GitHub Pages site」を参照してください。
-
-### Vercel / Netlify を使う場合（参考）
-GitHub連携型のホスティング（Vercel, Netlifyなど）を使う場合は、GitHubにpushした後、各サービスの管理画面で「Import from GitHub」からこのリポジトリを選択するだけで、ビルド設定不要（静的サイトのため）で公開できます。
+### 注意
+このリポジトリは一般公開（Public）です。非公開の求人情報、個人情報、パスワードや Webhook URL などは、ブランチも含めてアップロードしないでください。

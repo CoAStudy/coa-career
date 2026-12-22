@@ -220,7 +220,7 @@ h3 { font-size: 18px; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: right 20%;
   display: block;
 }
 .hero-bg::after {
@@ -229,25 +229,25 @@ h3 { font-size: 18px; }
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.2) 26%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.02) 72%,
-    rgba(255, 255, 255, 0) 85%
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.72) 30%,
+    rgba(255, 255, 255, 0.3) 48%,
+    rgba(255, 255, 255, 0) 58%
   );
 }
+/* 写真の人物は右側56%より右にいるため、文字は左半分に収める */
 .hero-inner {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
-  min-height: clamp(420px, 40vw, 600px);
-  padding: 44px 0 28px;
+  min-height: min(45.4vw, 640px);
+  padding: 32px 24px;
 }
-.hero-copy { max-width: 730px; }
+.hero-copy { max-width: min(612px, calc(52vw - 24px)); }
 .hero-copy .eyebrow { margin-bottom: 12px; }
 .hero-copy h1 {
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(23px, 2.6vw, 34px);
   letter-spacing: -.01em;
   margin-bottom: 14px;
 }
@@ -274,22 +274,15 @@ h3 { font-size: 18px; }
 .hero-disclaimer {
   margin-top: 12px;
   font-size: 12.5px;
-  color: var(--color-text-faint);
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 .hero-disclaimer a { color: var(--color-text-muted); text-decoration: underline; }
 .hero-disclaimer a:hover { color: var(--color-text); }
 
-.hero-mobile-media { display: none; }
-
 /* Partner logos (inside hero, first view) --------------------------------- */
 .hero-partners {
-  margin-top: 18px;
-  padding: 22px 26px;
-  background: #fff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  max-width: 600px;
+  padding: 32px 0 0;
   text-align: center;
 }
 .hero-partners-label {
@@ -336,42 +329,65 @@ h3 { font-size: 18px; }
   text-align: center;
 }
 
+@media (max-width: 1120px) {
+  .hero-partners-row { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+
+/* 901〜1100px：文字量で高さが伸びると写真が拡大され顔に近づくため、詰めて収める */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero-inner { padding-top: 16px; padding-bottom: 16px; }
+  .hero-copy { max-width: calc(50vw - 24px); }
+  .hero-copy .eyebrow { margin: 0 0 6px; font-size: 11.5px; }
+  .hero-copy h1 { margin-bottom: 8px; }
+  .hero-copy .lede { margin: 0 0 12px; font-size: 15px; }
+  .hero-tags { gap: 6px; margin-bottom: 14px; }
+  .hero-tags li { padding: 4px 9px; font-size: 11px; }
+  .hero-copy .btn-primary--lg { padding: 14px 26px; font-size: 15px; }
+  .hero-disclaimer { margin: 8px 0 0; font-size: 11px; }
+}
+
+/* 900px以下：写真の上部に顔、その下に文字を重ねる。
+   余白と写真の高さは画面幅に比例させ、文字が顔にかからないようにしている */
 @media (max-width: 900px) {
-  .hero-bg { display: none; }
+  .hero-frame { background: var(--color-navy); }
+  .hero-bg { bottom: auto; height: 69.2vw; }
+  .hero-bg img { object-position: center top; }
+  .hero-bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 40, 63, 0) 40%,
+      rgba(22, 40, 63, 0.72) 62%,
+      rgba(22, 40, 63, 0.9) 82%,
+      var(--color-navy) 100%
+    );
+  }
   .hero-inner {
+    display: block;
     min-height: 0;
-    display: block;
-    padding: 4px 0 12px;
+    padding: 36vw 18px 28px;
   }
-  .hero-copy {
-    max-width: none;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
+  .hero-copy { max-width: none; text-align: center; }
+  .hero-copy .eyebrow { margin: 0 0 6px; font-size: 11px; color: rgba(255, 255, 255, .85); }
+  .hero-copy .eyebrow::before { background: var(--color-cta); }
+  .hero-copy h1 { color: #fff; margin-bottom: 8px; font-size: clamp(14px, 4.8vw, 34px); line-height: 1.4; }
+  .hero-copy .lede { color: rgba(255, 255, 255, .9); margin: 0 0 14px; font-size: 14px; }
+  .hero-tags { justify-content: center; gap: 6px; margin-bottom: 18px; }
+  .hero-tags li {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .3);
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 11px;
   }
-  .hero-copy .eyebrow { order: 1; margin-bottom: 3px; justify-content: center; align-self: center; font-size: 11px; }
-  .hero-copy h1 { order: 2; margin-bottom: 3px; font-size: clamp(18px, 5vw, 25px); line-height: 1.3; align-self: center; }
-  .hero-copy .lede { order: 3; margin-bottom: 0; font-size: 14px; align-self: center; }
-  .hero-copy .hero-mobile-media { order: 4; margin: 10px 0; align-self: stretch; }
-  .hero-copy .hero-tags { order: 5; margin-top: 0; margin-bottom: 10px; gap: 5px; justify-content: center; align-self: stretch; }
-  .hero-copy .btn-primary--lg { order: 6; align-self: center; }
-  .hero-copy .hero-disclaimer { order: 7; margin-top: 8px; margin-bottom: 0; font-size: 10.5px; align-self: center; }
-  .hero-copy .hero-partners { order: 8; margin-top: 14px; align-self: stretch; }
-  .hero-tags li { background: var(--color-bg-light); padding: 4px 9px; font-size: 10.5px; }
   .btn-primary--lg { padding: 14px 24px; }
-  .hero-partners { max-width: none; background: #fff; border: 1px solid var(--color-border); margin-top: 16px; padding: 12px 14px; }
-  .hero-mobile-media {
-    display: block;
-    overflow: hidden;
-  }
-  .hero-mobile-media img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    object-position: 75% center;
-    display: block;
-  }
+  .hero-disclaimer { margin: 10px 0 0; font-size: 11px; color: rgba(255, 255, 255, .7); text-wrap: balance; word-break: auto-phrase; }
+  .hero-disclaimer a,
+  .hero-disclaimer a:hover { color: #fff; }
+  .hero-partners { padding-top: 24px; }
+}
+@media (max-width: 480px) {
+  .hero-bg { height: 86.5vw; }
+  .hero-inner { padding-top: 43vw; }
 }
 
 /* Open positions ----------------------------------------------------------- */

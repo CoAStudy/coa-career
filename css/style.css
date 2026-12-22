@@ -796,7 +796,7 @@ h3 { font-size: 18px; }
   width: auto;
   margin-bottom: 14px;
 }
-.footer-brand p { font-size: 13.5px; margin: 0; }
+.footer-brand p { font-size: 13.5px; margin: 0; text-wrap: balance; word-break: auto-phrase; }
 .footer-col h4 {
   color: #fff;
   font-size: 13.5px;
